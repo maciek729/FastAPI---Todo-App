@@ -1,0 +1,259 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3>Back Pain Assessment</h3>
+                    <p class="mb-0">Complete this form to receive a personalized treatment recommendation</p>
+                </div>
+                <div class="card-body">
+                    <form id="backpainAssessmentForm">
+                        <!-- Patient Information -->
+                        <h5 class="border-bottom pb-2 mb-3">Patient Information</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="patient_id" class="form-label">Patient ID (optional)</label>
+                                <input type="text" class="form-control" id="patient_id" name="patient_id">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="age" class="form-label">Age</label>
+                                <input type="number" class="form-control" id="age" name="age" min="0" max="120">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="sex" class="form-label">Sex</label>
+                                <select class="form-control" id="sex" name="sex">
+                                    <option value="">Select...</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Pain Information -->
+                        <h5 class="border-bottom pb-2 mb-3 mt-4">Pain Information</h5>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="pain_nrs" class="form-label">Pain Level (0-10)</label>
+                                <input type="number" class="form-control" id="pain_nrs" name="pain_nrs" min="0" max="10" required>
+                                <small class="form-text text-muted">0 = No pain, 10 = Worst pain</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="pain_duration_days" class="form-label">Duration (days)</label>
+                                <input type="number" class="form-control" id="pain_duration_days" name="pain_duration_days" min="0">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="pain_worse_sitting" name="pain_worse_sitting">
+                                    <label class="form-check-label" for="pain_worse_sitting">Pain worse when sitting</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="pain_worse_standing" name="pain_worse_standing">
+                                    <label class="form-check-label" for="pain_worse_standing">Pain worse when standing</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Red Flags -->
+                        <h5 class="border-bottom pb-2 mb-3 mt-4">Red Flags Assessment</h5>
+                        <div class="alert alert-warning">
+                            <strong>Important:</strong> Check any boxes that apply
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="fever" name="fever">
+                                    <label class="form-check-label" for="fever">Fever</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="unexplained_weight_loss" name="unexplained_weight_loss">
+                                    <label class="form-check-label" for="unexplained_weight_loss">Unexplained weight loss</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="history_of_cancer" name="history_of_cancer">
+                                    <label class="form-check-label" for="history_of_cancer">History of cancer</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="progressive_neurological_deficit" name="progressive_neurological_deficit">
+                                    <label class="form-check-label" for="progressive_neurological_deficit">Progressive neurological deficit</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="bowel_bladder_dysfunction" name="bowel_bladder_dysfunction">
+                                    <label class="form-check-label" for="bowel_bladder_dysfunction">Bowel/bladder dysfunction</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="major_trauma" name="major_trauma">
+                                    <label class="form-check-label" for="major_trauma">Major trauma</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Movement Screen -->
+                        <h5 class="border-bottom pb-2 mb-3 mt-4">Movement Assessment</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="aslr_left" class="form-label">ASLR Left</label>
+                                <select class="form-control" id="aslr_left" name="aslr_left">
+                                    <option value="">Select...</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="limited">Limited</option>
+                                    <option value="painful">Painful</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="aslr_right" class="form-label">ASLR Right</label>
+                                <select class="form-control" id="aslr_right" name="aslr_right">
+                                    <option value="">Select...</option>
+                                    <option value="normal">Normal</option>
+                                    <option value="limited">Limited</option>
+                                    <option value="painful">Painful</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="forward_flexion_provokes_pain" name="forward_flexion_provokes_pain">
+                                    <label class="form-check-label" for="forward_flexion_provokes_pain">Forward flexion provokes pain</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="extension_provokes_pain" name="extension_provokes_pain">
+                                    <label class="form-check-label" for="extension_provokes_pain">Extension provokes pain</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="flexion_relieves" name="flexion_relieves">
+                                    <label class="form-check-label" for="flexion_relieves">Flexion relieves pain</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="extension_relieves" name="extension_relieves">
+                                    <label class="form-check-label" for="extension_relieves">Extension relieves pain</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="plank_seconds" class="form-label">Plank Hold (seconds)</label>
+                                <input type="number" class="form-control" id="plank_seconds" name="plank_seconds" min="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="gait_asymmetry" class="form-label">Gait Asymmetry</label>
+                                <select class="form-control" id="gait_asymmetry" name="gait_asymmetry">
+                                    <option value="">Select...</option>
+                                    <option value="none">None</option>
+                                    <option value="mild">Mild</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="severe">Severe</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg btn-block">Evaluate Patient</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add Back Pain Assessment Form Handler
+    document.getElementById('backpainAssessmentForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(event.target);
+        
+        // Build the payload matching the Pydantic models
+        const payload = {
+            patient_id: formData.get('patient_id') || null,
+            age: formData.get('age') ? parseInt(formData.get('age')) : null,
+            sex: formData.get('sex') || null,
+            pain_nrs: parseInt(formData.get('pain_nrs')),
+            pain_worse_sitting: formData.get('pain_worse_sitting') === 'on',
+            pain_worse_standing: formData.get('pain_worse_standing') === 'on',
+            pain_duration_days: formData.get('pain_duration_days') ? parseInt(formData.get('pain_duration_days')) : null,
+            red_flags: {
+                fever: formData.get('fever') === 'on',
+                unexplained_weight_loss: formData.get('unexplained_weight_loss') === 'on',
+                history_of_cancer: formData.get('history_of_cancer') === 'on',
+                progressive_neurological_deficit: formData.get('progressive_neurological_deficit') === 'on',
+                bowel_bladder_dysfunction: formData.get('bowel_bladder_dysfunction') === 'on',
+                major_trauma: formData.get('major_trauma') === 'on'
+            },
+            movement: {
+                aslr_left: formData.get('aslr_left') || null,
+                aslr_right: formData.get('aslr_right') || null,
+                forward_flexion_provokes_pain: formData.get('forward_flexion_provokes_pain') === 'on',
+                extension_provokes_pain: formData.get('extension_provokes_pain') === 'on',
+                flexion_relieves: formData.get('flexion_relieves') === 'on',
+                extension_relieves: formData.get('extension_relieves') === 'on',
+                plank_seconds: formData.get('plank_seconds') ? parseInt(formData.get('plank_seconds')) : null,
+                gait_asymmetry: formData.get('gait_asymmetry') || null
+            }
+        };
+        
+        try {
+            const token = getCookie('access_token');
+            if (!token) {
+                throw new Error('Authentication token not found');
+            }
+            
+            const response = await fetch('/backpain/evaluate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                // Store result in sessionStorage and redirect
+                sessionStorage.setItem('backpainResult', JSON.stringify(result));
+                window.location.href = '/backpain/results-page';
+            } else {
+                const errorData = await response.json();
+                alert(`Error: ${errorData.detail}`);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    });
+    
+    // Helper function to get cookie
+    function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+</script>
+{% endblock %}

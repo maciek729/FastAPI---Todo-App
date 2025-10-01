@@ -1,0 +1,119 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <!-- Results will be populated by JavaScript -->
+            <div id="resultsContainer">
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p class="mt-3">Loading results...</p>
+                </div>
+            </div>
+            
+            <div class="mt-4 text-center">
+                <a href="/backpain/assessment-page" class="btn btn-secondary">New Assessment</a>
+                <a href="/todos/todo-page" class="btn btn-outline-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Retrieve the stored results
+        const resultData = sessionStorage.getItem('backpainResult');
+        
+        if (!resultData) {
+            document.getElementById('resultsContainer').innerHTML = `
+                <div class="alert alert-warning">
+                    <h4>No Results Found</h4>
+                    <p>Please complete an assessment first.</p>
+                    <a href="/backpain/assessment-page" class="btn btn-primary">Start Assessment</a>
+                </div>
+            `;
+            return;
+        }
+        
+        const result = JSON.parse(resultData);
+        
+        // Build the results HTML
+        let html = '';
+        
+        if (result.action === 'urgent_referral') {
+            html = `
+                <div class="card border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Urgent Referral Required</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-danger">
+                            <h4>⚠️ Red Flags Detected</h4>
+                            <p class="mb-0">${result.rationale}</p>
+                        </div>
+                        <p><strong>Immediate Action Required:</strong></p>
+                        <ul>
+                            <li>Contact physician or specialist immediately</li>
+                            <li>Do not proceed with exercise recommendations</li>
+                            <li>Patient requires medical evaluation</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        } else {
+            html = `
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h3>Assessment Results</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <h4>Recommended Pathway</h4>
+                            <h5 class="text-primary">${result.pathway}</h5>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5>Clinical Rationale</h5>
+                            <p>${result.rationale}</p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h5>Recommended Exercises</h5>
+                            ${result.exercises && result.exercises.length > 0 ? 
+                                result.exercises.map((exercise, index) => `
+                                    <div class="card mb-3">
+                                        <div class="card-header bg-light">
+                                            <strong>Exercise ${index + 1}: ${exercise.name}</strong>
+                                        </div>
+                                        <div class="card-body">
+                                            <p><strong>Instructions:</strong><br>${exercise.instructions}</p>
+                                            ${exercise.contraindications && exercise.contraindications.length > 0 ? 
+                                                `<p><strong>⚠️ Contraindications:</strong> ${exercise.contraindications.join(', ')}</p>` 
+                                                : ''}
+                                            <p><strong>Progression:</strong><br>${exercise.progression}</p>
+                                        </div>
+                                    </div>
+                                `).join('')
+                                : '<p>No exercises recommended at this time.</p>'
+                            }
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <strong>Note:</strong> These recommendations are based on the assessment provided. 
+                            Always consult with a healthcare professional before starting any exercise program.
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        document.getElementById('resultsContainer').innerHTML = html;
+        
+        // Clear the stored results after displaying
+        // sessionStorage.removeItem('backpainResult'); // Uncomment if you want to clear after viewing
+    });
+</script>
+{% endblock %}
